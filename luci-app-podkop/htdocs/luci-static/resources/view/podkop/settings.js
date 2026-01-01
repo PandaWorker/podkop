@@ -337,9 +337,9 @@ function createSettingsContent(section) {
       "Select path for sing-box config file. Change this ONLY if you know what you are doing",
     ),
   );
-  o.value("/etc/sing-box/config.json", "Flash (/etc/sing-box/config.json)");
-  o.value("/tmp/sing-box/config.json", "RAM (/tmp/sing-box/config.json)");
-  o.default = "/etc/sing-box/config.json";
+  o.value("/etc/sing-box/", "Flash (/etc/sing-box/)");
+  o.value("/tmp/sing-box/", "RAM (/tmp/sing-box/)");
+  o.default = "/etc/sing-box/";
   o.rmempty = false;
 
   o = section.option(

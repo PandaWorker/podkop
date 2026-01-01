@@ -1193,10 +1193,10 @@ sing_box_save_config() {
 }
 
 sing_box_config_check() {
-    local config_path="$1"
+    local config_path_dir="$1"
 
-    if ! sing-box -c "$config_path" check > /dev/null 2>&1; then
-        log "Sing-box configuration $config_path is invalid. Aborted." "fatal"
+    if ! sing-box -C "$config_path_dir" check > /dev/null 2>&1; then
+        log "Sing-box configuration dir $config_path_dir is invalid. Aborted." "fatal"
         exit 1
     fi
 }
@@ -1540,8 +1540,10 @@ nft_list_all_traffic_from_ip() {
 
 # Diagnotics
 check_proxy() {
-    local sing_box_config_path
-    config_get sing_box_config_path "settings" "config_path"
+    local sing_box_config_path_dir
+    config_get sing_box_config_path_dir "settings" "config_path"
+
+    sing_box_config_path = "${sing_box_config_path_dir}/config.json"
 
     if ! command -v sing-box > /dev/null 2>&1; then
         nolog "sing-box is not installed"
@@ -1555,7 +1557,7 @@ check_proxy() {
 
     nolog "Checking sing-box configuration..."
 
-    if ! sing-box -c "$sing_box_config_path" check > /dev/null; then
+    if ! sing-box -C "$sing_box_config_path" check > /dev/null; then
         nolog "Invalid configuration"
         return 1
     fi
